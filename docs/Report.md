@@ -39,3 +39,4 @@ Số liệu thực tế gần nhất từ dotnet test: run 1 19s, run 2 17s, run
 - Nhánh tính năng được tạo riêng cho POM/data-driven.
 - Cần tạo PR thật trên GitHub rồi merge qua giao diện để hoàn tất Y8.
 - Sau push, workflow `.github/workflows/tests.yml` chạy Chrome headless trên Ubuntu.
+`n- Branch feature/pom-data-driven da duoc tao va san sang tao Pull Request.
