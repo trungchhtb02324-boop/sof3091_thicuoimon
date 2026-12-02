@@ -1,0 +1,41 @@
+# Báo cáo tổng hợp Assignment - Kiểm thử nâng cao cùng AI
+
+## Y1-Y10
+
+| YC | Trạng thái | Chứng minh |
+|---|---|---|
+| Y1 | Đạt | Dự án NUnit .NET, Selenium; build và test xanh |
+| Y2 | Đạt | Đăng nhập và thêm sản phẩm vào giỏ |
+| Y3 | Đạt | WebDriverWait; không có Thread.Sleep |
+| Y4 | Đạt | BasePage, LoginPage, InventoryPage, CartPage |
+| Y5 | Đạt | appsettings.json và 6 ca login JSON qua TestCaseSource |
+| Y6 | Đạt | ParallelScope.Fixtures, log, TRX, ảnh lỗi |
+| Y7 | Đạt | Prompt, bảng chọn lọc, checklist 6 điểm, bắt AI sai |
+| Y8 | Chuẩn bị | Cần push repo và merge PR thật trên GitHub |
+| Y9 | Chuẩn bị | Workflow tests.yml đã có; lần chạy xanh phụ thuộc GitHub |
+| Y10 | Chuẩn bị | README, badge template, cấu trúc thư mục; cần cập nhật OWNER/REPO |
+
+## Số liệu ổn định
+
+Ba lượt chạy sau rebuild nên dùng cùng binary và cùng cấu hình:
+- Run 1: 8/8 xanh
+- Run 2: 8/8 xanh
+- Run 3: 8/8 xanh
+
+Các file `.trx` được lưu trong `screenshots/`.
+
+## So sánh tuần tự/song song
+
+| Chế độ | Kết quả |
+|---|---|
+| Tuần tự | Chạy bình thường; đo lần 3 run song song do default hiện thời |
+| Song song fixture | 8 test, test fixtures chạy song song |
+
+Số liệu thực tế gần nhất từ dotnet test: run 1 19s, run 2 17s, run 3 17s.
+
+## Git và CI
+
+- Main chứa framework build/test được.
+- Nhánh tính năng được tạo riêng cho POM/data-driven.
+- Cần tạo PR thật trên GitHub rồi merge qua giao diện để hoàn tất Y8.
+- Sau push, workflow `.github/workflows/tests.yml` chạy Chrome headless trên Ubuntu.

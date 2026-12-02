@@ -1,0 +1,44 @@
+[
+  {
+    "Name": "normal_standard_user",
+    "Username": "standard_user",
+    "Password": "secret_sauce",
+    "ExpectedTitle": "Products",
+    "ExpectedError": ""
+  },
+  {
+    "Name": "edge_problem_user",
+    "Username": "problem_user",
+    "Password": "secret_sauce",
+    "ExpectedTitle": "Products",
+    "ExpectedError": ""
+  },
+  {
+    "Name": "edge_performance_glitch_user",
+    "Username": "performance_glitch_user",
+    "Password": "secret_sauce",
+    "ExpectedTitle": "Products",
+    "ExpectedError": ""
+  },
+  {
+    "Name": "edge_visual_user",
+    "Username": "visual_user",
+    "Password": "secret_sauce",
+    "ExpectedTitle": "Products",
+    "ExpectedError": ""
+  },
+  {
+    "Name": "error_locked_out",
+    "Username": "locked_out_user",
+    "Password": "secret_sauce",
+    "ExpectedTitle": "",
+    "ExpectedError": "Epic sadface: Sorry, this user has been locked out."
+  },
+  {
+    "Name": "error_invalid_credentials",
+    "Username": "invalid_user",
+    "Password": "wrong_password",
+    "ExpectedTitle": "",
+    "ExpectedError": "Epic sadface: Username and password do not match"
+  }
+]

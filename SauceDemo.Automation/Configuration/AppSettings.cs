@@ -1,0 +1,25 @@
+using System.Text.Json;
+
+namespace SauceDemo.Automation.Configuration;
+
+public sealed class AppSettings
+{
+    public string Url { get; init; } = "https://www.saucedemo.com/";
+    public string Browser { get; init; } = "Chrome";
+    public int TimeoutSeconds { get; init; } = 15;
+    public bool Headless { get; init; } = true;
+
+    public static AppSettings Load()
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "appsettings.json");
+        if (!File.Exists(path))
+        {
+            throw new FileNotFoundException("Cannot find appsettings.json.", path);
+        }
+
+        var json = File.ReadAllText(path);
+        return JsonSerializer.Deserialize<AppSettings>(json,
+            new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+            ?? throw new InvalidOperationException("appsettings.json is invalid.");
+    }
+}

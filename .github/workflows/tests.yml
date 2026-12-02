@@ -1,0 +1,21 @@
+name: Selenium NUnit Tests
+
+on:
+  push:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore
+        run: dotnet restore asm2/SauceDemo.Automation/SauceDemo.Automation.csproj
+      - name: Build
+        run: dotnet build asm2/SauceDemo.Automation/SauceDemo.Automation.csproj --no-restore
+      - name: Test
+        run: dotnet test asm2/SauceDemo.Automation/SauceDemo.Automation.csproj --no-build --logger "trx;LogFileName=TestResults.trx"
