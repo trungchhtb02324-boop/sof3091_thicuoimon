@@ -13,14 +13,13 @@ Framework kiểm thử tự động với .NET 10, NUnit, Selenium WebDriver và
 
 ## Cấu trúc
 ```text
-asm2/
-└── SauceDemo.Automation/
-    ├── Configuration/
-    ├── Pages/
-    ├── TestData/
-    ├── Tests/
-    ├── appsettings.json
-    └── screenshots/
+SauceDemo.Automation/
+├── Configuration/
+├── Pages/
+├── TestData/
+├── Tests/
+├── appsettings.json
+└── screenshots/
 ```
 
 ## Nhóm 4 thành viên
@@ -40,7 +39,7 @@ https://github.com/trungchhtb02324-boop/sof3091_thicuoimon
 
 ## Chạy kiểm thử
 ```powershell
-cd asm2/SauceDemo.Automation
+cd SauceDemo.Automation
 dotnet restore
 dotnet build
 dotnet test --logger "trx;LogFileName=TestResults.trx"

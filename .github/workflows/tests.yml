@@ -20,11 +20,11 @@ jobs:
       - name: Setup Chrome
         uses: browser-actions/setup-chrome@v2
       - name: Restore
-        run: dotnet restore asm2/SauceDemo.Automation/SauceDemo.Automation.csproj
+        run: dotnet restore SauceDemo.Automation/SauceDemo.Automation.csproj
       - name: Build
-        run: dotnet build asm2/SauceDemo.Automation/SauceDemo.Automation.csproj --configuration Release --no-restore
+        run: dotnet build SauceDemo.Automation/SauceDemo.Automation.csproj --configuration Release --no-restore
       - name: Run tests
-        run: dotnet test asm2/SauceDemo.Automation/SauceDemo.Automation.csproj --configuration Release --no-build --logger "trx;LogFileName=TestResults.trx"
+        run: dotnet test SauceDemo.Automation/SauceDemo.Automation.csproj --configuration Release --no-build --logger "trx;LogFileName=TestResults.trx"
       - name: Upload test report and screenshots
         if: always()
         uses: actions/upload-artifact@v4
