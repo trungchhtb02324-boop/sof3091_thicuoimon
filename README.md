@@ -1,6 +1,6 @@
 # SauceDemo Selenium Automation (.NET)
 
-[![Tests](https://github.com/OWNER/REPO/actions/workflows/tests.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/tests.yml)
+[![Tests](https://github.com/trungchhtb02324-boop/sof3091_thicuoimon/actions/workflows/tests.yml/badge.svg)](https://github.com/trungchhtb02324-boop/sof3091_thicuoimon/actions/workflows/tests.yml)
 
 Framework kiểm thử tự động với .NET 10, NUnit, Selenium WebDriver và Page Object Model.
 
@@ -23,13 +23,15 @@ asm2/
     └── screenshots/
 ```
 
-    ## Nhóm 4 thành viên
-    1. Thành viên 1 — POM và Page Objects
-    2. Thành viên 2 — Luồng checkout và chờ tường minh
-    3. Thành viên 3 — Data-driven JSON và báo cáo
-    4. Thành viên 4 — GitHub Actions, Git/PR và tài liệu
+## Nhóm 4 thành viên
 
-    Cập nhật tên và tài khoản GitHub của từng thành viên trước khi nộp.
+1. Nguyễn Châu Văn Phát — `nguyenchauvanphat0108-art`
+2. Trần Phúc Thiên — `thientptb02226`
+3. Trần Phạm Hoàng Minh — `minhtphtb02231`
+4. Cho Hoàng Hiếu Trung — `trungchhtb02324`
+
+Repository công khai:
+https://github.com/trungchhtb02324-boop/sof3091_thicuoimon
 
 ## Yêu cầu
 - .NET 10 SDK

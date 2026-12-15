@@ -11,7 +11,7 @@
 | Y5 | Đạt | appsettings.json và 6 ca login JSON qua TestCaseSource |
 | Y6 | Đạt | ParallelScope.Fixtures, log, TRX, ảnh lỗi |
 | Y7 | Đạt | Prompt, bảng chọn lọc, checklist 6 điểm, bắt AI sai |
-| Y8 | Chuẩn bị | Cần push repo và merge PR thật trên GitHub |
+| Y8 | Sẵn sàng | README công khai, badge CI, nhóm 4 thành viên và ảnh minh họa |
 | Y9 | Sẵn sàng | Workflow `tests.yml` đã cấu hình Chrome headless và upload `.trx` |
 | Y10 | Sẵn sàng | README, badge template, ảnh minh họa và chỉ dẫn chạy |
 
@@ -39,4 +39,4 @@ Số liệu thực tế gần nhất từ dotnet test: run 1 19s, run 2 17s, run
 - Nhánh tính năng được tạo riêng cho POM/data-driven.
 - Cần tạo PR thật trên GitHub rồi merge qua giao diện để hoàn tất Y8.
 - Sau push, workflow `.github/workflows/tests.yml` chạy Chrome headless trên Ubuntu.
-`n- Branch feature/pom-data-driven da duoc tao va san sang tao Pull Request.
+- Nhánh `feature/pom-data-driven` đã được tạo và sẽ tạo Pull Request khi push lên GitHub.
