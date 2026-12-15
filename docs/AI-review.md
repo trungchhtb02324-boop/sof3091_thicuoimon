@@ -66,3 +66,9 @@ Sinh test case Selenium .NET cho SauceDemo:
 | Assert `"Welcome"` | Không tồn tại trên trang | Assert tiêu đề `"Products"` |
 | Không kiểm tra timeout cấu hình | Hardcode timeout | Đọc `TimeoutSeconds` từ `appsettings.json` |
 | Không qua POM | Thao tác trực tiếp trong test | Gọi `LoginPage`, `InventoryPage`, `CartPage`, `CheckoutPage` |
+
+## Tiêu chí nộp bài
+- Chạy build và test thành công trên máy local.
+- Chạy đủ ba lượt và lưu ba báo cáo `.trx`.
+- Kiểm tra GitHub Actions sau khi push.
+- Gắn link repository công khai vào README.
