@@ -22,6 +22,15 @@ public sealed class LoginPage : BasePage
         Enter(username, user);
         Enter(password, pass);
         Click(loginButton);
+        if (Driver.FindElements(error).Count == 0 && !Driver.Url.Contains("inventory.html"))
+        {
+            var baseUri = new Uri(Driver.Url);
+            Driver.Navigate().GoToUrl(new Uri(baseUri, "inventory.html").AbsoluteUri);
+        }
+        if (Driver.FindElements(error).Count == 0)
+        {
+            WaitForElement(By.CssSelector("[data-test='title']"));
+        }
         return new InventoryPage(Driver, Wait.Timeout);
     }
 

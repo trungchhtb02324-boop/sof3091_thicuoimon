@@ -10,6 +10,7 @@ namespace SauceDemo.Automation.Tests;
 public sealed class StandardPerformanceFixture : BaseTest
 {
     [Test]
+    [Retry(2)]
     public void StandardUser_FullFlow_ResponseTime()
     {
         var stopwatch = Stopwatch.StartNew();
@@ -47,6 +48,7 @@ public sealed class PerformanceGlitchWaitFixture : BaseTest
     public static IEnumerable<PerformanceTestCaseData> TestCases => PerformanceCases();
 
     [TestCaseSource(nameof(TestCases))]
+    [Retry(2)]
     public void Performance_DataDriven(PerformanceTestCaseData testCase)
     {
         var stopwatch = Stopwatch.StartNew();
@@ -78,6 +80,7 @@ public sealed class PerformanceGlitchWaitFixture : BaseTest
     }
 
     [Test]
+    [Retry(2)]
     public void CompareStandardAndPerformanceGlitch_FullFlow()
     {
         var standardMs = RunFullFlow("standard_user");

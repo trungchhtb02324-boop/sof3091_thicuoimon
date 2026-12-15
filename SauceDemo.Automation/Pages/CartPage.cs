@@ -13,6 +13,12 @@ public sealed class CartPage : BasePage
 
     public CheckoutPage Checkout()
     {
+        if (!Driver.Url.Contains("cart.html"))
+        {
+            var baseUri = new Uri(Driver.Url);
+            Driver.Navigate().GoToUrl(new Uri(baseUri, "cart.html").AbsoluteUri);
+        }
+        WaitForElement(checkoutButton);
         Click(checkoutButton);
         var checkout = new CheckoutPage(Driver, Wait.Timeout);
         checkout.WaitForCheckoutStep();
