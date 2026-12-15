@@ -1,0 +1,51 @@
+[
+  {
+    "Name": "login_standard",
+    "Username": "standard_user",
+    "Password": "secret_sauce",
+    "Action": "Login",
+    "ExpectedMaxSeconds": 8
+  },
+  {
+    "Name": "login_performance",
+    "Username": "performance_glitch_user",
+    "Password": "secret_sauce",
+    "Action": "Login",
+    "ExpectedMaxSeconds": 45
+  },
+  {
+    "Name": "sort_standard",
+    "Username": "standard_user",
+    "Password": "secret_sauce",
+    "Action": "Sort",
+    "ExpectedMaxSeconds": 8
+  },
+  {
+    "Name": "sort_performance",
+    "Username": "performance_glitch_user",
+    "Password": "secret_sauce",
+    "Action": "Sort",
+    "ExpectedMaxSeconds": 45
+  },
+  {
+    "Name": "cart_checkout_standard",
+    "Username": "standard_user",
+    "Password": "secret_sauce",
+    "Action": "Checkout",
+    "ExpectedMaxSeconds": 12
+  },
+  {
+    "Name": "cart_checkout_performance",
+    "Username": "performance_glitch_user",
+    "Password": "secret_sauce",
+    "Action": "Checkout",
+    "ExpectedMaxSeconds": 45
+  },
+  {
+    "Name": "add_to_cart_performance",
+    "Username": "performance_glitch_user",
+    "Password": "secret_sauce",
+    "Action": "AddToCart",
+    "ExpectedMaxSeconds": 45
+  }
+]

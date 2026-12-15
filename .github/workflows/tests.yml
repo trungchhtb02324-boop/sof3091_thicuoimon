@@ -1,4 +1,4 @@
-name: Selenium NUnit Tests
+name: SauceDemo Selenium Tests
 
 on:
   push:
@@ -6,16 +6,28 @@ on:
     branches: [ main ]
 
 jobs:
-  test:
+  selenium:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
+      - name: Setup Chrome
+        uses: browser-actions/setup-chrome@v2
       - name: Restore
         run: dotnet restore asm2/SauceDemo.Automation/SauceDemo.Automation.csproj
       - name: Build
-        run: dotnet build asm2/SauceDemo.Automation/SauceDemo.Automation.csproj --no-restore
-      - name: Test
-        run: dotnet test asm2/SauceDemo.Automation/SauceDemo.Automation.csproj --no-build --logger "trx;LogFileName=TestResults.trx"
+        run: dotnet build asm2/SauceDemo.Automation/SauceDemo.Automation.csproj --configuration Release --no-restore
+      - name: Run tests
+        run: dotnet test asm2/SauceDemo.Automation/SauceDemo.Automation.csproj --configuration Release --no-build --logger "trx;LogFileName=TestResults.trx"
+      - name: Upload test report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-trx
+          path: |
+            **/*.trx
+            **/screenshots/*.png

@@ -47,3 +47,22 @@ AI cũng từng đề xuất `Thread.Sleep(5000)`.
 - Sai ở đâu: chờ cứng làm test chậm và kém ổn định.
 - Phát hiện: tìm chuỗi `Thread.Sleep` trong toàn bộ repo.
 - Sửa: dùng `WebDriverWait` trong `BasePage`.
+
+## Prompt đề 10
+```text
+Sinh test case Selenium .NET cho SauceDemo:
+- users: standard_user, performance_glitch_user
+- actions: Login, Sort, AddToCart, Checkout
+- mỗi case có ExpectedMaxSeconds
+- dùng Page Object, TestCaseSource, WebDriverWait và Stopwatch
+- không Thread.Sleep, XPath dài hoặc selector giả
+```
+
+## Thẩm định `Tests/AI_Generated_Draft.cs`
+| Lỗi AI nhận diện | Hiện trạng ban đầu | Sửa chuẩn |
+|---|---|---|
+| `Thread.Sleep(5000)` | Chờ cứng | Không dùng sleep; `WebDriverWait` trong `BasePage` |
+| XPath/Button text giả | Locator phụ thuộc text dài | Sửa locator trong `LoginPage` thành `id="login-button"` |
+| Assert `"Welcome"` | Không tồn tại trên trang | Assert tiêu đề `"Products"` |
+| Không kiểm tra timeout cấu hình | Hardcode timeout | Đọc `TimeoutSeconds` từ `appsettings.json` |
+| Không qua POM | Thao tác trực tiếp trong test | Gọi `LoginPage`, `InventoryPage`, `CartPage`, `CheckoutPage` |

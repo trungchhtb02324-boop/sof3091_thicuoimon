@@ -12,15 +12,15 @@
 | Y6 | Đạt | ParallelScope.Fixtures, log, TRX, ảnh lỗi |
 | Y7 | Đạt | Prompt, bảng chọn lọc, checklist 6 điểm, bắt AI sai |
 | Y8 | Chuẩn bị | Cần push repo và merge PR thật trên GitHub |
-| Y9 | Chuẩn bị | Workflow tests.yml đã có; lần chạy xanh phụ thuộc GitHub |
-| Y10 | Chuẩn bị | README, badge template, cấu trúc thư mục; cần cập nhật OWNER/REPO |
+| Y9 | Sẵn sàng | Workflow `tests.yml` đã cấu hình Chrome headless và upload `.trx` |
+| Y10 | Sẵn sàng | README, badge template, ảnh minh họa và chỉ dẫn chạy |
 
 ## Số liệu ổn định
 
-Ba lượt chạy sau rebuild nên dùng cùng binary và cùng cấu hình:
-- Run 1: 8/8 xanh
-- Run 2: 8/8 xanh
-- Run 3: 8/8 xanh
+Ba lượt chạy liên tiếp đạt 17/17 xanh:
+- Run 1: 17/17 xanh, 56 giây
+- Run 2: 17/17 xanh, 54 giây
+- Run 3: 17/17 xanh, 55 giây
 
 Các file `.trx` được lưu trong `screenshots/`.
 

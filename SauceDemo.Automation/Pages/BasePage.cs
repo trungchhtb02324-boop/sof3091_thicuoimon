@@ -21,6 +21,15 @@ public abstract class BasePage
             return element is { Displayed: true, Enabled: true } ? element : null;
         });
 
+    protected IWebElement FindVisible(By locator) =>
+        Wait.Until(d =>
+        {
+            var element = d.FindElements(locator).FirstOrDefault();
+            return element is { Displayed: true } ? element : null;
+        });
+
+    protected void WaitForElement(By locator) => FindVisible(locator);
+
     protected void Click(By locator) => Find(locator).Click();
 
     protected void Enter(By locator, string text)
@@ -32,4 +41,7 @@ public abstract class BasePage
 
     public bool UrlContains(string value) =>
         Wait.Until(d => d.Url.Contains(value, StringComparison.OrdinalIgnoreCase));
+
+    public bool TitleEquals(string value) =>
+        Wait.Until(d => d.FindElements(By.CssSelector("[data-test='title']")).FirstOrDefault()?.Text == value);
 }

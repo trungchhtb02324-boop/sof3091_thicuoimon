@@ -24,7 +24,7 @@ public sealed class DataDrivenLoginTests : BaseTest
     [TestCaseSource(nameof(TestCases))]
     public void Login_DataDriven(LoginTestCaseData testCase)
     {
-        var login = new LoginPage(Driver, TimeSpan.FromSeconds(Settings.TimeoutSeconds)).Open(Settings.Url);
+        var login = new LoginPage(Driver, TimeSpan.FromSeconds(Settings.TimeoutSeconds)).Open(Settings.BaseUrl);
         var inventory = login.Login(testCase.Username, testCase.Password);
 
         if (!string.IsNullOrEmpty(testCase.ExpectedError))

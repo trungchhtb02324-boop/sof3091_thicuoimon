@@ -4,10 +4,11 @@ namespace SauceDemo.Automation.Configuration;
 
 public sealed class AppSettings
 {
-    public string Url { get; init; } = "https://www.saucedemo.com/";
+    public string BaseUrl { get; init; } = "https://www.saucedemo.com/";
     public string Browser { get; init; } = "Chrome";
-    public int TimeoutSeconds { get; init; } = 15;
+    public int TimeoutSeconds { get; init; } = 60;
     public bool Headless { get; init; } = true;
+    public string WindowSize { get; init; } = "1440,900";
 
     public static AppSettings Load()
     {

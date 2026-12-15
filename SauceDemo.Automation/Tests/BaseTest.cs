@@ -16,7 +16,7 @@ public abstract class BaseTest
         Settings = AppSettings.Load();
 
         var options = new ChromeOptions();
-        options.AddArgument("--window-size=1440,900");
+        options.AddArgument($"--window-size={Settings.WindowSize}");
         options.AddArgument("--disable-dev-shm-usage");
         options.AddArgument("--no-sandbox");
         if (Settings.Headless)
@@ -38,7 +38,8 @@ public abstract class BaseTest
             try
             {
                 var screenshot = ((ITakesScreenshot)Driver).GetScreenshot();
-                var directory = Path.Combine(AppContext.BaseDirectory, "screenshots");
+                var directory = Path.GetFullPath(Path.Combine(
+                    AppContext.BaseDirectory, "..", "..", "..", "screenshots"));
                 Directory.CreateDirectory(directory);
                 var name = $"{Sanitize(TestContext.CurrentContext.Test.Name)}-{DateTime.UtcNow:yyyyMMdd-HHmmss}.png";
                 var path = Path.Combine(directory, name);
